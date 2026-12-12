@@ -43,7 +43,7 @@ export function mountAudienceChart(figure, { reducedMotion, getProgress }) {
     row.querySelector('dd').id = `program-share-${index}`;
     button.setAttribute('aria-describedby', `program-share-${index}`);
     term.replaceChildren(button);
-    return { row, button, share, name, color, start, end: angle };
+    return { row, button, share, name: term.dataset.short || name, color, start, end: angle };
   });
   const overview = label.textContent.replace(/\s+/g, ' ').trim();
   const lifts = programs.map(() => 0);
@@ -113,10 +113,11 @@ export function mountAudienceChart(figure, { reducedMotion, getProgress }) {
   function draw(progress) {
     const entrance = progress * progress * (3 - 2 * progress);
     const scale = width / 360;
+    const innerRadius = 102, innerBevel = innerRadius + 2;
     const yaw = -.12 * (1 - entrance) + pointer.x * .075;
     const elevation = .83 + entrance * .18 + pointer.y * .045;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), ce = Math.cos(elevation), se = Math.sin(elevation);
-    const center = [width * .5, height * .45 + (1 - entrance) * 18 * scale];
+    const center = [width * .5, height * .5 + (1 - entrance) * 18 * scale];
     const project = ([x, y, z]) => {
       const depth = x * sy + y * cy;
       return [center[0] + (x * cy - y * sy) * scale, center[1] + (depth * se - z * ce) * scale, depth * ce + z * se];
@@ -145,21 +146,21 @@ export function mountAudienceChart(figure, { reducedMotion, getProgress }) {
       for (let step = 0; step <= steps; step++) {
         const theta = mix(start, end, step / steps);
         outer.push(project(point(140, theta, 28)));
-        inner.push(project(point(96, theta, 28)));
+        inner.push(project(point(innerBevel, theta, 28)));
         restOuter.push(project(point(142, theta, 28, spread, (1 - entrance) * 8)));
-        restInner.push(project(point(94, theta, 28, spread, (1 - entrance) * 8)));
+        restInner.push(project(point(innerRadius, theta, 28, spread, (1 - entrance) * 8)));
         if (step === steps) continue;
         const next = mix(start, end, (step + 1) / steps);
         const normal = Math.cos(theta) * -.5 + Math.sin(theta) * -.3;
-        const top = [point(140, theta, 28), point(140, next, 28), point(96, next, 28), point(96, theta, 28)];
+        const top = [point(140, theta, 28), point(140, next, 28), point(innerBevel, next, 28), point(innerBevel, theta, 28)];
         face(top, top.map(([x, y]) => shade(program.color, focus * (.96 - x * .00055 - y * .00045), .04)));
         face([point(142, theta, 26), point(142, next, 26), point(140, next, 28), point(140, theta, 28)], shade(program.color, focus * (.92 + normal * .18), .12));
         face([point(142, theta, 0), point(142, next, 0), point(142, next, 26), point(142, theta, 26)], shade(program.color, focus * (.4 + normal * .15)));
-        face([point(96, theta, 28), point(96, next, 28), point(94, next, 26), point(94, theta, 26)], shade(program.color, focus * .55));
-        face([point(94, theta, 26), point(94, next, 26), point(94, next, 0), point(94, theta, 0)], shade(program.color, focus * (.28 - normal * .1)));
+        face([point(innerBevel, theta, 28), point(innerBevel, next, 28), point(innerRadius, next, 26), point(innerRadius, theta, 26)], shade(program.color, focus * .55));
+        face([point(innerRadius, theta, 26), point(innerRadius, next, 26), point(innerRadius, next, 0), point(innerRadius, theta, 0)], shade(program.color, focus * (.28 - normal * .1)));
       }
       for (const theta of [start, end]) {
-        face([point(142, theta, 0), point(94, theta, 0), point(94, theta, 26), point(96, theta, 28), point(140, theta, 28), point(142, theta, 26)], shade(program.color, focus * .4));
+        face([point(142, theta, 0), point(innerRadius, theta, 0), point(innerRadius, theta, 26), point(innerBevel, theta, 28), point(140, theta, 28), point(142, theta, 26)], shade(program.color, focus * .4));
       }
       hitRegions.push({ raised: [...outer, ...inner.reverse()], resting: [...restOuter, ...restInner.reverse()] });
     });

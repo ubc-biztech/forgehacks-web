@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//UBC BizTech//ForgeHacks//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:forgehacks-2027@ubcbiztech.com
+DTSTAMP:20261211T000000Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270301
+SUMMARY:ForgeHacks 2027
+LOCATION:University of British Columbia\, Vancouver\, BC
+DESCRIPTION:36-hour hardware hackathon organized by UBC BizTech.
+URL:https://forgehacks.ubcbiztech.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
