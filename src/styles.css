@@ -42,7 +42,7 @@ svg { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; s
   z-index: 30;
   background: var(--ink);
 }
-.header-inner { display: flex; align-items: center; height: var(--header); justify-content: space-between }
+.header-inner { display: flex; align-items: center; height: var(--header); justify-content: space-between; gap: 18px }
 .brand { padding-block: 15px; flex-shrink: 0 }
 .brand img { width: 134px }
 nav { display: flex; align-items: center; gap: clamp(22px, 3vw, 46px); font-size: 16px }
@@ -55,6 +55,9 @@ nav a:hover, nav a:focus-visible { color: var(--orange) }
 }
 .nav-contact svg { width: 16px; height: 16px; color: var(--orange); stroke-width: 2 }
 .menu-toggle { display: none }
+.mlh-trust-badge { display: block; flex-shrink: 0; align-self: start; width: 60px }
+.mlh-trust-badge img { width: 100%; height: auto }
+.mlh-trust-badge:focus-visible { outline-offset: 3px }
 .button {
   display: inline-flex;
   align-items: center;
@@ -163,6 +166,7 @@ nav a:hover, nav a:focus-visible { color: var(--orange) }
 }
 @media (max-width: 980px) {
   .brand img { width: 114px }
+  nav { gap: clamp(14px, 2.1vw, 22px) }
   .hero h1 { width: 93% }
   .hero-actions .button { padding: 13px 10px; font-size: 15px; gap: 7px; min-height: 46px }
   .hero-actions .button svg { width: 16px; height: 16px }
@@ -174,14 +178,15 @@ nav a:hover, nav a:focus-visible { color: var(--orange) }
 }
 @media (max-width: 800px) {
   :root { --gutter: clamp(20px, 6vw, 36px); --header: 66px }
-  .header-inner { min-height: var(--header); height: auto; flex-wrap: wrap }
+  .header-inner { min-height: var(--header); height: auto; flex-wrap: wrap; gap: 0 }
+  .mlh-trust-badge { width: 48px; margin-left: 14px }
   .menu-toggle:not([hidden]) { display: flex; align-items: center; gap: 13px; border: 0; background: none; padding: 16px 0 16px 16px; font-size: 15px }
   .menu-icon { display: block; width: 20px; height: 12px; position: relative }
   .menu-icon::before, .menu-icon::after { content: ''; position: absolute; width: 100%; height: 1px; background: currentColor; top: 2px; left: 0; transition: transform .2s, top .2s }
   .menu-icon::after { top: 10px }
   .menu-open .menu-icon::before { transform: rotate(45deg); top: 6px }
   .menu-open .menu-icon::after { transform: rotate(-45deg); top: 6px }
-  nav { width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 12px }
+  nav { order: 3; width: 100%; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 12px }
   .menu-ready:not(.menu-open) nav { display: none }
   .menu-open nav {
     position: absolute;
@@ -192,7 +197,7 @@ nav a:hover, nav a:focus-visible { color: var(--orange) }
     background: var(--ink);
     border-bottom: 1px solid var(--line);
   }
-  .menu-toggle { min-height: var(--header) }
+  .menu-toggle { min-height: var(--header); margin-left: auto }
   nav a, .nav-contact { padding: 15px 0; border: 0; border-radius: 0; border-top: 1px solid var(--line); font-size: 18px }
   .nav-contact { justify-content: space-between }
   .site-header:not(.menu-ready) { position: relative }
@@ -326,6 +331,10 @@ h3 { font-size: clamp(23px, 1.9vw, 28px); letter-spacing: -.025em; font-weight: 
 .partners-intro { display: flex; align-items: center; justify-content: space-between; gap: 32px }
 .partners-intro p { max-width: 550px }
 .partners-intro .button { flex: none }
+.league-partner { display: flex; align-items: center; gap: 18px; margin-top: 30px; color: var(--paper) }
+.league-partner-logo { display: grid; place-items: center; width: 111px; min-height: 63px; flex-shrink: 0; background: var(--paper); border-radius: 3px }
+.league-partner-logo img { width: 80px; height: auto }
+.league-partner-label { margin-bottom: 4px; color: var(--muted); font: 11px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em }
 .partner-opportunities {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -397,7 +406,7 @@ h3 { font-size: clamp(23px, 1.9vw, 28px); letter-spacing: -.025em; font-weight: 
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-block: 30px; font-size: 14px; color: var(--muted) }
 .footer-home { font-weight: 500; color: var(--paper); font-size: 17px }
 .footer-home span { color: var(--muted); font-size: 13px; margin-left: 9px; font-weight: 400 }
-.site-footer > div { display: flex; gap: 26px }
+.footer-links { display: flex; flex-wrap: wrap; column-gap: 26px; row-gap: 12px }
 .site-footer a:hover { color: var(--paper) }
 .back-top { margin-left: 24px }
 .back-top span { margin-left: 9px }
@@ -461,13 +470,13 @@ h3 { font-size: clamp(23px, 1.9vw, 28px); letter-spacing: -.025em; font-weight: 
   .contact-people > a { flex-direction: column; align-items: start; gap: 17px }
   .contact-email { width: 100%; justify-content: space-between; font-size: 17px }
   .site-footer { flex-direction: column; align-items: start; gap: 24px; padding-block: 28px }
-  .site-footer > div { width: 100%; gap: 20px }
+  .footer-links { width: 100%; column-gap: 20px }
   .back-top { margin-left: auto }
   .back-top span { margin-left: 4px }
 }
 @media (max-width: 359px) {
   .club-proof strong { font-size: 42px }
-  .site-footer > div { gap: 14px; font-size: 12px }
+  .footer-links { column-gap: 14px; font-size: 12px }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
